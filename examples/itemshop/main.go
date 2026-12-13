@@ -11,8 +11,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/dank/rlapi"
-	"github.com/dank/rlapi/examples/setup"
+	"github.com/BlockMrTii/rlapi-1"
+	"github.com/BlockMrTii/rlapi-1/examples/setup"
 )
 
 // Polls the item shop every 5 minutes and logs when changes are detected.

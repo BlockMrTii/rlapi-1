@@ -10,7 +10,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/dank/rlapi"
+	"github.com/BlockMrTii/rlapi-1"
 )
 
 // End-to-end authentication flow for EGS. For durability save the refresh token in a persistent store, and restart with egs.AuthenticateWithRefreshToken.

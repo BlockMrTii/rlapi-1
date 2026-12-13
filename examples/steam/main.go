@@ -10,7 +10,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/dank/rlapi"
+	"github.com/BlockMrTii/rlapi-1"
 )
 
 // Steam authentication example using auth session ticket.

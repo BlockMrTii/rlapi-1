@@ -1,4 +1,4 @@
-module github.com/dank/rlapi
+module github.com/BlockMrTii/rlapi-1
 
 go 1.24.5
 

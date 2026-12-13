@@ -1,6 +1,7 @@
 package rlapi
 
 import (
+	"context"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
@@ -135,13 +136,7 @@ func (e *EGS) requestToken(params map[string]string) (*TokenResponse, error) {
 	}
 
 	if resp.StatusCode != http.StatusOK {
-		var errorResp struct {
-			ErrorCode    string `json:"errorCode"`
-			ErrorMessage string `json:"errorMessage"`
-		}
-		json.Unmarshal(body, &errorResp)
-		// TODO: proper error extraction
-		return nil, fmt.Errorf("authentication failed: %v, %s - %s", resp.StatusCode, errorResp.ErrorCode, errorResp.ErrorMessage)
+		return nil, oauthError(resp.StatusCode, body)
 	}
 
 	return &tokenResp, nil
@@ -169,7 +164,7 @@ func (e *EGS) GetExchangeCode(accessToken string) (string, error) {
 	}
 
 	if resp.StatusCode != http.StatusOK {
-		return "", fmt.Errorf("unexpected status code %s: %s", resp.Status, string(body))
+		return "", oauthError(resp.StatusCode, body)
 	}
 
 	var tokenResp struct {
@@ -236,7 +231,7 @@ func (e *EGS) requestEOSToken(params map[string]string) (*EOSTokenResponse, erro
 	}
 
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("unexpected status code %s: %s", resp.Status, string(body))
+		return nil, oauthError(resp.StatusCode, body)
 	}
 
 	var tokenResp EOSTokenResponse
@@ -298,7 +293,7 @@ func (e *EGS) AuthenticateWithDevice() (*DeviceAuthResponse, error) {
 	}
 
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("unexpected status code %s: %s", resp.Status, string(body))
+		return nil, oauthError(resp.StatusCode, body)
 	}
 
 	var deviceAuthResp DeviceAuthResponse
@@ -311,16 +306,5 @@ func (e *EGS) AuthenticateWithDevice() (*DeviceAuthResponse, error) {
 
 // WaitForDeviceAuthorization polls EOS until the user completes authorization at VerificationURI, then returns an EOS token.
 func (e *EGS) WaitForDeviceAuthorization(device *DeviceAuthResponse) (*EOSTokenResponse, error) {
-	for range device.ExpiresIn / device.Interval {
-		token, err := e.requestEOSToken(map[string]string{
-			"grant_type":  "device_code",
-			"device_code": device.DeviceCode,
-		})
-		if err == nil {
-			return token, nil
-		}
-		time.Sleep(time.Duration(device.Interval) * time.Second)
-	}
-
-	return nil, fmt.Errorf("device authorization timed out")
+	return e.WaitForDeviceAuthorizationContext(context.Background(), device)
 }

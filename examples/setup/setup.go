@@ -8,7 +8,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/dank/rlapi"
+	"github.com/BlockMrTii/rlapi-1"
 )
 
 // RPC return an authenticated PsyNetRPC client and a PlayerID for easy setup in examples.

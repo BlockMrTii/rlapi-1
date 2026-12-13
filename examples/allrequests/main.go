@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/dank/rlapi"
-	"github.com/dank/rlapi/examples/setup"
+	"github.com/BlockMrTii/rlapi-1"
+	"github.com/BlockMrTii/rlapi-1/examples/setup"
 )
 
 // Executes all available RPC requests to verify that each endpoint returns a valid response

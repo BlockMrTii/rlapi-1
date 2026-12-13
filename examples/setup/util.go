@@ -4,7 +4,7 @@ import (
 	"math/rand"
 	"time"
 
-	"github.com/dank/rlapi"
+	"github.com/BlockMrTii/rlapi-1"
 )
 
 const RandomPlayerID = rlapi.PlayerID("Steam|76561198085817112|0")
