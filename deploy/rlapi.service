@@ -1,0 +1,15 @@
+[Unit]
+Description=RLAPI local rank and match tracker
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/rlapi-server
+UMask=0077
+Restart=on-failure
+RestartSec=30s
+TimeoutStopSec=45s
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

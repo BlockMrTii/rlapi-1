@@ -17,6 +17,7 @@ import (
 
 // Mock WebSocket server for testing
 type MockWSServer struct {
+	mu           sync.Mutex
 	server       *httptest.Server
 	upgrader     websocket.Upgrader
 	messages     []string                // Store received messages
@@ -50,19 +51,27 @@ func (m *MockWSServer) URL() string {
 }
 
 func (m *MockWSServer) SetResponse(requestID string, response *PsyResponse) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
 	response.ResponseID = requestID
 	m.responses[requestID] = response
 }
 
 func (m *MockWSServer) SetPongResponse(respond bool) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
 	m.pongResponse = respond
 }
 
 func (m *MockWSServer) SetDropPongs(drop bool) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
 	m.dropPongs = drop
 }
 
 func (m *MockWSServer) SetCloseOnRequest(closeOnReq bool) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
 	m.closeOnReq = closeOnReq
 }
 
@@ -81,17 +90,20 @@ func (m *MockWSServer) handleWebSocket(w http.ResponseWriter, r *http.Request) {
 
 		if messageType == websocket.TextMessage {
 			msg := string(message)
+			m.mu.Lock()
 			m.messages = append(m.messages, msg)
+			allowed, closeOnReq := m.pongResponse && !m.dropPongs, m.closeOnReq
+			m.mu.Unlock()
 
 			// Handle ping messages
-			if strings.Contains(msg, "PsyPing:") && m.pongResponse && !m.dropPongs {
+			if strings.Contains(msg, "PsyPing:") && allowed {
 				pongMessage := "PsyPong: \r\n\r\n"
 				conn.WriteMessage(websocket.TextMessage, []byte(pongMessage))
 			}
 
 			// Parse PsyRequestID from the message
 			if strings.Contains(msg, "PsyRequestID:") {
-				if m.closeOnReq {
+				if closeOnReq {
 					return // drop the connection without answering
 				}
 				lines := strings.Split(msg, "\r\n")
@@ -100,7 +112,10 @@ func (m *MockWSServer) handleWebSocket(w http.ResponseWriter, r *http.Request) {
 						requestID := strings.TrimSpace(strings.TrimPrefix(line, "PsyRequestID:"))
 
 						// Send predefined response if available
-						if response, exists := m.responses[requestID]; exists {
+						m.mu.Lock()
+						response, exists := m.responses[requestID]
+						m.mu.Unlock()
+						if exists {
 							// Format as PsyNet message with headers and the Result as JSON payload
 							psyNetResponse := fmt.Sprintf("PsyTime: %d\r\nPsySig: test_sig\r\nPsyResponseID: %s\r\n\r\n%s",
 								time.Now().Unix(), requestID, string(response.Result))

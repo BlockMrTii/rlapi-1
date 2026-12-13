@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1019" />
+    <title>RLAPI · Rangverlauf</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#ranks"><img src="/mark.svg" width="36" height="36" alt="" />RLAPI</a>
+        <nav aria-label="Ansicht">
+          <a href="#ranks">Ränge</a><a href="#matches">Matches</a><a href="#replay">3D-Replay</a>
+        </nav>
+        <span id="status" role="status">Verbinde …</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="notice" role="status" hidden></p>
+      <section id="ranks">
+        <div class="title">
+          <div>
+            <div class="kicker">Competitive</div>
+            <h1>Rangverlauf</h1>
+          </div>
+          <div class="options" id="range" aria-label="Zeitraum">
+            <button data-days="1">24 Std.</button><button data-days="7">7 Tage</button
+            ><button data-days="30">30 Tage</button><button data-days="0" aria-pressed="true">Alle</button>
+          </div>
+        </div>
+        <div id="cards" class="cards"></div>
+        <div class="panel chart">
+          <div class="line">
+            <h2 id="chartTitle">MMR</h2>
+            <span id="current" aria-live="polite"></span>
+          </div>
+          <div
+            id="graph"
+            tabindex="0"
+            role="group"
+            aria-label="Rangpunkte. Mit den Pfeiltasten durch die Messungen gehen."
+          ></div>
+          <div class="line legend">
+            <div><i></i> MMR <span id="count"></span></div>
+            <span id="rankSync"></span>
+          </div>
+        </div>
+        <div class="line block">
+          <h2>Letzte Matches</h2>
+          <a href="#matches">Alle anzeigen →</a>
+        </div>
+        <div class="panel" id="recent"></div>
+      </section>
+      <section id="matches" hidden>
+        <div class="title">
+          <div>
+            <div class="kicker">Archiv</div>
+            <h1>Matchhistorie</h1>
+          </div>
+          <div class="filters">
+            <select id="playlist" aria-label="Spielmodus">
+              <option value="">Alle Modi</option>
+              <option value="10">1v1</option>
+              <option value="11">2v2</option>
+              <option value="13">3v3</option>
+              <option value="6">Privat</option>
+            </select>
+            <select id="result" aria-label="Ausgang">
+              <option value="">Alle Ergebnisse</option>
+              <option>Sieg</option>
+              <option>Niederlage</option>
+              <option>Remis</option>
+            </select>
+          </div>
+        </div>
+        <div class="line sub"><span id="matchCount"></span><span id="matchSync"></span></div>
+        <div class="panel" id="matchesList"></div>
+        <div class="line pager">
+          <button id="prev">← Zurück</button><span id="page"></span><button id="next">Weiter →</button>
+        </div>
+      </section>
+      <section id="replay" hidden>
+        <div class="title">
+          <div>
+            <div class="kicker">Wiedergabe</div>
+            <h1>3D-Replay</h1>
+          </div>
+          <div class="filters">
+            <button id="example">Demo</button><button class="accent" id="openFile">Replay öffnen ↗</button
+            ><input id="file" type="file" accept=".replay" hidden />
+          </div>
+        </div>
+        <div class="panel player">
+          <div id="stage">
+            <div class="hud">
+              <span id="blue">0</span><strong id="clock">5:00</strong><span id="orange">0</span>
+            </div>
+            <div id="stageLabel">Demo · simuliert</div>
+            <div id="stageError" role="alert" hidden></div>
+          </div>
+          <div class="controls">
+            <div id="rail">
+              <input
+                type="range"
+                id="scrub"
+                min="0"
+                max="300"
+                step="0.01"
+                value="0"
+                aria-label="Wiedergabeposition"
+              />
+              <div id="goals"></div>
+            </div>
+            <div class="line tools">
+              <button id="play" class="accent">Abspielen</button>
+              <span id="elapsed">0:00 / 5:00</span>
+              <select id="speed" aria-label="Abspielgeschwindigkeit">
+                <option value=".25">0,25×</option>
+                <option value=".5">0,5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+              <select id="camera" aria-label="Kamera">
+                <option value="orbit">Freie Kamera</option>
+                <option value="ball">Ball verfolgen</option>
+                <option value="overhead">Vogelperspektive</option>
+              </select>
+              <button id="fullscreen">Vollbild</button>
+            </div>
+          </div>
+        </div>
+        <p class="note" id="replayNote" role="status">
+          Mit der Maus drehen und zoomen. Öffne eine eigene .replay-Datei direkt im Browser. Sie bleibt auf
+          deinem Gerät.
+        </p>
+      </section>
+    </main>
+    <footer class="wrap">RLAPI <span>·</span> Lokaler Tracker</footer>
+  </body>
+</html>

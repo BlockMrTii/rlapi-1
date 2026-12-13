@@ -18,6 +18,16 @@ go.work
 *.swo
 *~
 
+# Tracker credentials, observations and user recordings
+session.json
+history-*.json
+.rlapi-*.tmp
+*.replay
+.env
+.env.*
+/rlapi-server
+/server
+
 # OS
 .DS_Store
 .DS_Store?

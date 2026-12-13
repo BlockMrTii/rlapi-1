@@ -1,7 +1,43 @@
-# _rlapi_
-[![Go Reference](https://img.shields.io/static/v1?label=godoc&message=reference&color=blue)](https://pkg.go.dev/github.com/dank/rlapi)
-![GitHub Release](https://img.shields.io/github/v/tag/dank/rlapi)
-![GitHub License](https://img.shields.io/github/license/dank/rlapi)
+# RLAPI · Tracker und Go-SDK
+
+Ein kleiner Dienst für einen Linux-Server, mit deutscher Weboberfläche für Rangverlauf, Matchhistorie und 3D-Replays. Die Grafik und die Auswertung lokaler Replay-Dateien laufen im Browser. Der Server benötigt weder eine GPU noch eine Spielinstallation.
+
+Dieser Fork basiert auf [dank/rlapi](https://github.com/dank/rlapi) und übernimmt ausgewählte Verbesserungen von [kaorukowaguri67/rlapi](https://github.com/kaorukowaguri67/rlapi). [Quellen und Lizenzen](NOTICE.md)
+
+## Schnellstart
+
+Voraussetzung zum Bauen ist Go ab 1.24.5. Die Weboberfläche ist in der fertigen Datei enthalten.
+
+```sh
+git clone https://github.com/BlockMrTii/rlapi-1.git
+cd rlapi-1
+go build -trimpath -o rlapi-server ./cmd/server
+./rlapi-server -demo
+```
+
+Öffne [127.0.0.1:8080](http://127.0.0.1:8080). Für einen entfernten Linux-Server richte auf deinem PC einen SSH-Tunnel mit `ssh -N -L 8080:127.0.0.1:8080 nutzer@dein-server` ein.
+
+1. **Ausprobieren** · Der Demomodus erzeugt Beispieldaten. Unter **3D-Replay → Replay öffnen** kannst du auch ohne Konto deine eigene `.replay`-Datei abspielen.
+2. **Anmelden** · Beende den Demomodus mit Strg+C. Starte `./rlapi-server -login` und bestätige den angezeigten Gerätecode auf der Epic-Seite. Danach läuft der Tracker.
+3. **Erneut starten** · Rufe künftig nur `./rlapi-server` auf. Die gespeicherte Sitzung wird erneuert, solange Epic die Autorisierung akzeptiert.
+
+## Was ist enthalten?
+
+| Bereich | Verhalten |
+|---|---|
+| Anmeldung | Lokale Sitzung für ein Konto, automatische Erneuerung vor Ablauf und optionale dauerhafte Geräteregistrierung |
+| WebSockets | PsyNet mit Zeitlimits und Wiederverbindung, lokaler Live-Stream für die Oberfläche |
+| Rangverlauf | MMR, Rang, Division und beobachteter Höchstwert für 1v1, 2v2 und 3v3 |
+| Matchhistorie | Eigene Spiele mit Datum, Karte, Ergebnis, eigenen Statistiken und verfügbaren Mutatoren |
+| 3D-Replay | Simulierte Demo und Wiedergabe eigener Dateien mit freier Kamera, Ballkamera, Vogelperspektive, Zeitlupe und Torsprüngen |
+
+Die verwendete Spielschnittstelle ist inoffiziell. Änderungen am Spiel oder an den Berechtigungen können einzelne Abfragen beeinträchtigen. Dieser Tracker erstellt keine privaten Lobbys.
+
+[Betrieb, Datenhaltung, Tests und lokale API](TRACKER.md) · [Lizenz](LICENSE)
+
+---
+
+## Upstream SDK
 
 ### [ITEM SHOP DEMO](https://rlshop.gg)
 
@@ -11,13 +47,13 @@ _rlapi_ is a reverse engineered collection of Rocket League's internal APIs with
 All contributions are welcome! If you discover new endpoints, extend the Go SDK, or add additional functionality, please submit a PR.
 
 ## Getting Started
-Refer to the [godoc](https://pkg.go.dev/github.com/dank/rlapi) for detailed documentation on the Go SDK.
+Refer to the [godoc](https://pkg.go.dev/github.com/BlockMrTii/rlapi-1) for detailed documentation on the Go SDK.
 
 Comprehensive examples are available in the [`examples`](examples) directory.
 
 ### Usage
 ```bash
-go get github.com/dank/rlapi
+go get github.com/BlockMrTii/rlapi-1
 ```
 
 ### Game Version
@@ -159,7 +195,7 @@ Content-Type: application/x-www-form-urlencoded
 
 ## WebSocket Events
 > [!NOTE]
-> For complete request/response schema definitions, refer to the [godoc](https://pkg.go.dev/github.com/dank/rlapi) documentation instead.
+> For complete request/response schema definitions, refer to the [godoc](https://pkg.go.dev/github.com/BlockMrTii/rlapi-1) documentation instead.
 
 The following is an incomplete list of WebSocket events, some events may be undocumented or partially understood.
 
